@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"      # AMQP
+      - "15672:15672"    # UI web de RabbitMQ
+    networks:
+      - demo-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  service-a:
+    image: demo1-service:latest
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    networks:
+      - demo-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  service-b:
+    image: demo2-service:latest
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    networks:
+      - demo-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  service-c:
+    image: demo3-service:latest
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    networks:
+      - demo-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+networks:
+  demo-net:
+    driver: overlay
